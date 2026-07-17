@@ -17,6 +17,7 @@ const DEFAULT_OPTIONS = {
  * @returns {OptionsElements}
  */
 function getElements() {
+  // 初期化時に一度だけ集める。
   return {
     prefixText: getInputElement('prefix_text'),
     prefixAvailable: getInputElement('prefix_available'),
@@ -71,6 +72,7 @@ function getButtonElement(id) {
  * @param {OptionsElements} elements
  */
 async function saveOptions(elements) {
+  // 保存値は画面の値をそのまま使う。
   await getSyncStorage().set({
     prefixText: elements.prefixText.value,
     prefixAvailable: elements.prefixAvailable.checked,
@@ -85,6 +87,7 @@ async function saveOptions(elements) {
 async function restoreOptions(elements) {
   const items = await getSyncStorage().get(DEFAULT_OPTIONS)
 
+  // 未保存ならDEFAULT_OPTIONSが入る。
   elements.prefixText.value = items.prefixText
   elements.prefixAvailable.checked = items.prefixAvailable
 }
@@ -104,6 +107,7 @@ function showStatus(element, message) {
 function initOptions() {
   const elements = getElements()
 
+  // 初期表示と保存は同じ要素参照を使う。
   restoreOptions(elements).catch(reportError)
   elements.saveButton.addEventListener('click', function() {
     saveOptions(elements).catch(reportError)

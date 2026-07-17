@@ -22,6 +22,7 @@ const DEFAULT_SHARE_OPTIONS = {
  * @property {string} [url]
  */
 
+// WebStorm向け。Chrome APIの型定義は追加しない。
 chrome['runtime']['onInstalled']['addListener'](function () {
   chrome['contextMenus']['create']({
     id: CONTEXT_MENU_ID,
@@ -34,6 +35,7 @@ chrome['runtime']['onInstalled']['addListener'](function () {
 chrome['action']['onClicked']['addListener'](handleShareRequest)
 
 chrome['contextMenus']['onClicked']['addListener'](function (info, tab) {
+  // 他のメニューが増えてもここでは共有だけを見る。
   if (info['menuItemId'] !== CONTEXT_MENU_ID) {
     return
   }
@@ -45,6 +47,7 @@ chrome['contextMenus']['onClicked']['addListener'](function (info, tab) {
  * @param {ShareTab | undefined} tab
  */
 function handleShareRequest(tab) {
+  // ChromeのイベントハンドラにはPromiseを返さない。
   void shareTweet(tab).catch(reportError)
 }
 
@@ -56,6 +59,7 @@ async function shareTweet(tab) {
     return
   }
 
+  // ここではまだTwitter用にエンコードしない。
   const options = await getShareOptions()
   const tweetText = buildTweetText(tab, options)
   const tweetUrl = buildTweetIntentUrl(tweetText)
@@ -86,6 +90,7 @@ function buildTweetText(tab, options) {
  * @returns {string}
  */
 function buildTweetIntentUrl(text) {
+  // intent URLへ渡す直前でまとめてエンコードする。
   return `${TWEET_INTENT_URL}?text=${encodeURIComponent(text)}`
 }
 
