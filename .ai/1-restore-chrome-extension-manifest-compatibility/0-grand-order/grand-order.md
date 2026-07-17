@@ -94,15 +94,15 @@ Chromeの拡張機能ではManifest V2の段階的廃止が進んでおり、Man
 
 | No. | Mission | 状態 | 依存 | 備考 |
 |---:|---|---|---|---|
-| 1 | identify-disable-cause | 未着手 | なし | 現在のManifest V3実装とChromeの読み込みエラーを確認し、最小修正範囲を決める |
-| 2 | restore-extension-loadability | 未着手 | Mission 1 | Chromeで拡張機能を有効化できる状態にする |
+| 1 | identify-disable-cause | 完了 | なし | 現在のManifest V3実装とChromeの読み込みエラーを確認し、最小修正範囲を決める |
+| 2 | restore-extension-loadability | 完了 | Mission 1 | Chromeで拡張機能を有効化できる状態にする |
 | 3 | verify-share-and-options-flow | 未着手 | Mission 2 | 共有操作とprefix設定の既存機能を確認する |
 
 Mission一覧は初期仮説として扱う。実装結果に応じて追加、分割、統合、並べ替えを行ってよい。ただし、完了済みMissionの意味を後から別の成果へ変更しないこと。
 
 ## 現在のMission
 
-1. identify-disable-cause
+3. verify-share-and-options-flow
 
 ## 未確定事項
 
@@ -115,3 +115,4 @@ Mission一覧は初期仮説として扱う。実装結果に応じて追加、�
 
 - 2026-07-17: チケット番号1としてGrand Orderを作成。
 - 2026-07-17: 現在の `tweet_page/manifest.json` は `manifest_version: 3` であるため、MV2移行作業と決め打ちせず、Chromeの無効化原因を確認するMissionから開始する方針とした。
+- 2026-07-17: `tweet_page.zip` はZIPルートに `manifest.json` がなく、`__MACOSX/` と `._*` メタデータを含んでいたため、Chrome拡張機能ルートとして扱えるZIP構造へ再作成した。
