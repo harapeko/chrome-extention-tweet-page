@@ -3,7 +3,7 @@ chrome.runtime.onInstalled.addListener(function () {
   chrome.contextMenus.create({
     id: 'share',
     type: 'normal',
-    title: 'Share page on X',
+    title: 'Tweet this page',
     contexts: ['page'],
   });
 });

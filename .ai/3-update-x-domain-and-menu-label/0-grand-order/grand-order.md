@@ -88,3 +88,5 @@ Mission一覧は初期仮説として扱う。実装結果に応じて追加、�
 
 - 2026-07-18: チケット番号3としてGrand Orderを作成。
 - 2026-07-18: コンテキストメニュー名を `Share page on X` に変更し、投稿URLを `https://x.com/intent/tweet` に更新した。
+- 2026-07-18: ユーザー指摘により、ユーザーに見えるコンテキストメニュー名は `Share page on Twitter` に変更した。投稿URLは `https://x.com/intent/tweet` のままとする。
+- 2026-07-18: 追加指摘により、コンテキストメニュー名を `Tweet this page` に変更した。投稿URLは `https://x.com/intent/tweet` のままとする。
