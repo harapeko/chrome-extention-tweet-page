@@ -1,3 +1,5 @@
+/* global chrome */
+
 const CONTEXT_MENU_ID = 'share'
 const CONTEXT_MENU_TITLE = 'Tweet this page'
 const TWEET_INTENT_URL = 'https://x.com/intent/tweet'
@@ -7,6 +9,18 @@ const DEFAULT_SHARE_OPTIONS = {
   prefixText: '',
   prefixAvailable: false,
 }
+
+/**
+ * @typedef {object} ShareOptions
+ * @property {string} prefixText
+ * @property {boolean} prefixAvailable
+ */
+
+/**
+ * @typedef {object} ShareTab
+ * @property {string} [title]
+ * @property {string} [url]
+ */
 
 chrome.runtime.onInstalled.addListener(function () {
   chrome.contextMenus.create({
@@ -22,18 +36,33 @@ chrome.action.onClicked.addListener(function(tab) {
 })
 
 chrome.contextMenus.onClicked.addListener(function (info, tab) {
+  if (info.menuItemId !== CONTEXT_MENU_ID) {
+    return
+  }
+
   shareTweet(tab)
 })
 
-function shareTweet(tab) {
-  getShareOptions().then(function (options) {
-    const tweetText = buildTweetText(tab, options)
-    const tweetUrl = buildTweetIntentUrl(tweetText)
+/**
+ * @param {ShareTab | undefined} tab
+ */
+async function shareTweet(tab) {
+  if (!tab) {
+    return
+  }
 
-    openTweetWindow(tweetUrl)
-  })
+  const options = await getShareOptions()
+  const tweetText = buildTweetText(tab, options)
+  const tweetUrl = buildTweetIntentUrl(tweetText)
+
+  openTweetWindow(tweetUrl)
 }
 
+/**
+ * @param {ShareTab} tab
+ * @param {ShareOptions} options
+ * @returns {string} Unencoded text for Twitter intent.
+ */
 function buildTweetText(tab, options) {
   const title = tab.title || ''
   const url = tab.url || ''
@@ -47,10 +76,17 @@ function buildTweetText(tab, options) {
   return lines.join('\n')
 }
 
+/**
+ * @param {string} text
+ * @returns {string}
+ */
 function buildTweetIntentUrl(text) {
   return `${TWEET_INTENT_URL}?text=${encodeURIComponent(text)}`
 }
 
+/**
+ * @param {string} url
+ */
 function openTweetWindow(url) {
   chrome.windows.create({
     url: url,
@@ -60,10 +96,9 @@ function openTweetWindow(url) {
   })
 }
 
+/**
+ * @returns {Promise<ShareOptions>}
+ */
 function getShareOptions() {
-  return new Promise(function(resolve) {
-    chrome.storage.sync.get(DEFAULT_SHARE_OPTIONS, function(items) {
-      resolve(items)
-    })
-  })
+  return chrome.storage.sync.get(DEFAULT_SHARE_OPTIONS)
 }

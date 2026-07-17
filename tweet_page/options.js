@@ -1,37 +1,98 @@
+/* global chrome */
+
 const DEFAULT_OPTIONS = {
   prefixText: '',
   prefixAvailable: false,
 }
 
+/**
+ * @typedef {object} OptionsElements
+ * @property {HTMLInputElement} prefixText
+ * @property {HTMLInputElement} prefixAvailable
+ * @property {HTMLButtonElement} saveButton
+ * @property {HTMLElement} status
+ */
+
+/**
+ * @returns {OptionsElements}
+ */
 function getElements() {
   return {
-    prefixText: document.getElementById('prefix_text'),
-    prefixAvailable: document.getElementById('prefix_available'),
-    saveButton: document.getElementById('save'),
-    status: document.getElementById('status'),
+    prefixText: getInputElement('prefix_text'),
+    prefixAvailable: getInputElement('prefix_available'),
+    saveButton: getButtonElement('save'),
+    status: getElement('status'),
   }
 }
 
-function saveOptions() {
-  const elements = getElements()
+/**
+ * @param {string} id
+ * @returns {HTMLElement}
+ */
+function getElement(id) {
+  const element = document.getElementById(id)
 
-  chrome.storage.sync.set({
+  if (!element) {
+    throw new Error(`Missing element: ${id}`)
+  }
+
+  return element
+}
+
+/**
+ * @param {string} id
+ * @returns {HTMLInputElement}
+ */
+function getInputElement(id) {
+  const element = getElement(id)
+
+  if (!(element instanceof HTMLInputElement)) {
+    throw new Error(`Expected input element: ${id}`)
+  }
+
+  return element
+}
+
+/**
+ * @param {string} id
+ * @returns {HTMLButtonElement}
+ */
+function getButtonElement(id) {
+  const element = getElement(id)
+
+  if (!(element instanceof HTMLButtonElement)) {
+    throw new Error(`Expected button element: ${id}`)
+  }
+
+  return element
+}
+
+/**
+ * @param {OptionsElements} elements
+ */
+async function saveOptions(elements) {
+  await chrome.storage.sync.set({
     prefixText: elements.prefixText.value,
     prefixAvailable: elements.prefixAvailable.checked,
-  }, function() {
-    showStatus(elements.status, 'Options saved.')
   })
+
+  showStatus(elements.status, 'Options saved.')
 }
 
-function restoreOptions() {
-  const elements = getElements()
+/**
+ * @param {OptionsElements} elements
+ */
+async function restoreOptions(elements) {
+  const items = await chrome.storage.sync.get(DEFAULT_OPTIONS)
 
-  chrome.storage.sync.get(DEFAULT_OPTIONS, function(items) {
-    elements.prefixText.value = items.prefixText
-    elements.prefixAvailable.checked = items.prefixAvailable
-  })
+  elements.prefixText.value = items.prefixText
+  elements.prefixAvailable.checked = items.prefixAvailable
 }
 
+/**
+ * @param {HTMLElement} element
+ * @param {string} message
+ */
 function showStatus(element, message) {
   element.textContent = message
 
@@ -40,5 +101,13 @@ function showStatus(element, message) {
   }, 750)
 }
 
-document.addEventListener('DOMContentLoaded', restoreOptions)
-getElements().saveButton.addEventListener('click', saveOptions)
+function initOptions() {
+  const elements = getElements()
+
+  restoreOptions(elements)
+  elements.saveButton.addEventListener('click', function() {
+    saveOptions(elements)
+  })
+}
+
+document.addEventListener('DOMContentLoaded', initOptions)
