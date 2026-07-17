@@ -76,12 +76,13 @@ Tweet Pageの外部仕様を変えずに、内部実装を読みやすく保守�
 | 3 | IDE警告として残ったPromiseとstorage参照を整理する | 完了 | Mission 2 | 外部仕様は変えない |
 | 4 | JSファイルに必要な日本語コメントを追加する | 完了 | Mission 3 | 外部仕様は変えない |
 | 5 | JSDocを含めて日本語コメントを補う | 完了 | Mission 4 | 外部仕様は変えない |
+| 6 | JSを責務ごとにmodule分割する | 完了 | Mission 5 | 外部仕様は変えない |
 
 Mission一覧は初期仮説として扱う。実装結果に応じて追加、分割、統合、並べ替えを行ってよい。ただし、完了済みMissionの意味を後から別の成果へ変更しないこと。
 
 ## 現在のMission
 
-Mission 5は完了。次のMissionは未定。
+Mission 6は完了。次のMissionは未定。
 
 ## 未確定事項
 
@@ -96,3 +97,4 @@ Mission 5は完了。次のMissionは未定。
 - Mission 3では、IDEがChrome拡張APIのサブプロパティを未解決扱いする箇所をブラケット記法に寄せ、async関数の戻りPromiseを明示的に扱う形へ修正した。
 - Mission 4では、`main.js` と `options.js` に処理境界が分かる短い日本語コメントを追加した。
 - Mission 5では、JSDocにも短い日本語説明を追加し、通常コメントも処理境界に限って補った。
+- Mission 6では、背景処理とオプション画面のJSを責務ごとのmoduleへ分割した。
