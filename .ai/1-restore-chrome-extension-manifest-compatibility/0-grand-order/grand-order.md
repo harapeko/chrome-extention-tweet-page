@@ -116,3 +116,4 @@ Mission一覧は初期仮説として扱う。実装結果に応じて追加、�
 - 2026-07-17: チケット番号1としてGrand Orderを作成。
 - 2026-07-17: 現在の `tweet_page/manifest.json` は `manifest_version: 3` であるため、MV2移行作業と決め打ちせず、Chromeの無効化原因を確認するMissionから開始する方針とした。
 - 2026-07-17: `tweet_page.zip` はZIPルートに `manifest.json` がなく、`__MACOSX/` と `._*` メタデータを含んでいたため、Chrome拡張機能ルートとして扱えるZIP構造へ再作成した。
+- 2026-07-17: `tweet_page.zip` は生成物であるためGit管理から外し、`scripts/build-zip.sh` で再生成する方針に変更した。
