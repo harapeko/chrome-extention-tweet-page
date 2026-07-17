@@ -1,4 +1,4 @@
-/* global chrome */
+// @ts-check
 
 import { getShareOptions } from './storage.js'
 
@@ -60,7 +60,10 @@ function buildTweetText(tab, options) {
  */
 function buildTweetIntentUrl(text) {
   // intent URLへ渡す直前でまとめてエンコードする。
-  return `${TWEET_INTENT_URL}?text=${encodeURIComponent(text)}`
+  const url = new URL(TWEET_INTENT_URL)
+  url.searchParams.set('text', text)
+
+  return url.toString()
 }
 
 /**
@@ -69,7 +72,7 @@ function buildTweetIntentUrl(text) {
  * @param {string} url
  */
 function openTweetWindow(url) {
-  chrome['windows']['create']({
+  chrome.windows.create({
     url: url,
     type: 'popup',
     width: POPUP_WIDTH,

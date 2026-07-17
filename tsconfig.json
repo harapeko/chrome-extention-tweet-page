@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "target": "es2022",
+    "types": ["chrome"],
+    "strict": true
+  },
+  "include": ["tweet_page/**/*.js"]
+}

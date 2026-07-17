@@ -9,3 +9,6 @@
 
 # Generated extension package
 /tweet_page.zip
+
+# Node dependencies
+/node_modules/

@@ -1,3 +1,5 @@
+// @ts-check
+
 import { reportError } from './errors.js'
 import { getElements, showStatus } from './options_dom.js'
 import { getShareOptions, saveShareOptions } from './storage.js'

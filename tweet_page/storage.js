@@ -1,4 +1,4 @@
-/* global chrome */
+// @ts-check
 
 const DEFAULT_SHARE_OPTIONS = {
   prefixText: '',
@@ -34,5 +34,5 @@ export function saveShareOptions(options) {
 
 // storage参照はここに寄せる。
 function getSyncStorage() {
-  return chrome['storage']['sync']
+  return chrome.storage.sync
 }

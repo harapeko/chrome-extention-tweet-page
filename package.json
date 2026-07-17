@@ -1,0 +1,16 @@
+{
+  "name": "tweet-page",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "syntax": "for f in tweet_page/*.js; do node --check --input-type=module < \"$f\"; done",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run syntax && npm run typecheck",
+    "build:zip": "sh scripts/build-zip.sh",
+    "verify": "npm run check && npm run build:zip"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.316",
+    "typescript": "^5.8.3"
+  }
+}
