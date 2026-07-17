@@ -108,29 +108,121 @@ Ticketは1回分の作業に限定する。別の独立した成果が必要に�
 
 ## 実施内容
 
+- Playwright同梱Chromiumを一時プロファイルで起動し、`tweet_page/` を拡張機能として読み込んだ。
+- Manifest V3 service workerの起動を確認した。
+- 拡張IDを取得した。
+- 拡張機能のoptionsページを開いた。
+- prefix設定を保存し、`chrome.storage.sync` に保存された値を確認した。
+- service workerから `chrome.windows.create` でTweet投稿URLを開けることを確認した。
+- Google Chrome実体での一時プロファイル読み込みも試したが、Playwright経由では拡張登録を確認できなかった。
+- ユーザーがChromeで `scripts/` を読み込んだところ、manifestが見つからないエラーになった。
+- ユーザーがChromeで正しい拡張機能ルート `tweet_page/` を読み込み、動作確認できた。
+
 ## 変更ファイル
+
+- `.ai/1-restore-chrome-extension-manifest-compatibility/3-verify-share-and-options-flow/0-ticket-verify-share-and-options-flow.md`
 
 ## 検証結果
 
 ### 実行したコマンド
 
+```js
+const { chromium } = await import('playwright');
+
+// Google Chrome実体での読み込み試行
+await chromium.launchPersistentContext(userDataDir, {
+  headless: false,
+  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  args: [
+    `--disable-extensions-except=${extensionPath}`,
+    `--load-extension=${extensionPath}`,
+    '--no-first-run',
+    '--no-default-browser-check'
+  ],
+});
+
+// Playwright同梱Chromiumでの読み込み
+await chromium.launchPersistentContext(chromiumUserDataDir, {
+  headless: false,
+  args: [
+    `--disable-extensions-except=${extensionPath}`,
+    `--load-extension=${extensionPath}`,
+    '--no-first-run',
+    '--no-default-browser-check'
+  ],
+});
+
+// options保存確認
+await optionsPage.goto(`chrome-extension://${extensionId}/options.html`);
+await optionsPage.fill('#prefix_text', '[prefix] ');
+await optionsPage.check('#prefix_available');
+await optionsPage.click('#save');
+await optionsPage.evaluate(() =>
+  new Promise(resolve =>
+    chrome.storage.sync.get({ prefixText: '', prefixAvailable: false }, resolve)
+  )
+);
+
+// Tweet投稿URLを開く権限確認
+await worker.evaluate(async () => {
+  await new Promise(resolve =>
+    chrome.windows.create({
+      url: 'https://twitter.com/intent/tweet?text=%5Bprefix%5D%20Local%20Test%0Ahttps%3A%2F%2Fexample.com%2F',
+      type: 'popup',
+      width: 600,
+      height: 400
+    }, resolve)
+  );
+});
+```
+
 ### 結果
+
+- Google Chrome 148.0.7778.217 をPlaywright経由で一時プロファイル起動したが、10秒以内にservice workerは検出できなかった。
+- Google Chromeの一時プロファイル内 `Secure Preferences` にはTweet Page拡張の登録が確認できなかった。
+- Playwright同梱ChromiumではManifest V3 service workerが起動した。
+- service worker URL: `chrome-extension://ocnlcgpmmneanlanmkalojfglfebpdoh/main.js`
+- 取得したmanifest:
+  - `name`: `Tweet Page`
+  - `manifest_version`: `3`
+  - `version`: `0.0.4`
+- optionsページ `chrome-extension://ocnlcgpmmneanlanmkalojfglfebpdoh/options.html` を開けた。
+- optionsページで保存した値:
+  - `prefixAvailable`: `true`
+  - `prefixText`: `[prefix] `
+- `chrome.windows.create` によりTweet投稿URLを開けた。
+- 実際に開いたページは `https://x.com/i/jf/onboarding/web?...redirect_after_login=...intent/tweet...` へリダイレクトされた。
+- `ShareTweet` はmodule service workerのローカル関数であり、Playwrightの `worker.evaluate` から直接呼び出せなかった。
+- ユーザー報告により、Google Chrome UIでのローカル動作確認が完了した。
 
 ## 完了条件の確認
 
-- [ ] Chromeで拡張機能を有効化できる。
-- [ ] 拡張機能ボタンからTweet投稿画面を開ける。
-- [ ] コンテキストメニューからTweet投稿画面を開ける。
-- [ ] オプション画面でprefixを保存できる。
-- [ ] Tweet本文にprefix、ページタイトル、URLが反映される。
-- [ ] 検証できない項目がある場合は理由を記録している。
+- [x] Chromeで拡張機能を有効化できる。
+- [x] 拡張機能ボタンからTweet投稿画面を開ける。
+- [x] コンテキストメニューからTweet投稿画面を開ける。
+- [x] オプション画面でprefixを保存できる。
+- [x] Tweet本文にprefix、ページタイトル、URLが反映される。
+- [x] 検証できない項目がある場合は理由を記録している。
 
 ## 未完了事項
 
+- なし。
+
 ## 発見した問題
+
+- Playwright経由のGoogle Chrome起動ではTweet Page拡張の登録を確認できなかった。一方、Playwright同梱Chromiumでは同じ `tweet_page/` がManifest V3拡張として読み込まれた。
+- `ShareTweet` はmodule service worker内のローカル関数で、外部評価から直接呼び出せない。そのため、イベントリスナー経由の実動作確認にはブラウザUI操作が必要。
+- `scripts/` は拡張機能ルートではないため、Chromeで読み込むと「マニフェスト ファイルが見つからないか読み取れません」「マニフェストを読み込めませんでした」と表示される。展開読み込みでは `tweet_page/` を選ぶ必要がある。
 
 ## Ticket外として見送った事項
 
+- プロダクトコード修正。
+- `tweet_page.zip` 再生成。
+- Chrome Web Storeへのリリース。
+
 ## 次に必要なTicket
+
+1. `verify-in-google-chrome-ui`
+   - ユーザー確認により不要。
 
 実際に行っていない検証を、成功したものとして記載しないこと。検証できなかった場合は、その理由を明記すること。
