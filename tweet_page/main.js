@@ -1,54 +1,68 @@
-// add contextMenus
+const CONTEXT_MENU_ID = 'share'
+const CONTEXT_MENU_TITLE = 'Tweet this page'
+const TWEET_INTENT_URL = 'https://x.com/intent/tweet'
+const POPUP_WIDTH = 600
+const POPUP_HEIGHT = 400
+const DEFAULT_SHARE_OPTIONS = {
+  prefixText: '',
+  prefixAvailable: false,
+}
+
 chrome.runtime.onInstalled.addListener(function () {
   chrome.contextMenus.create({
-    id: 'share',
+    id: CONTEXT_MENU_ID,
     type: 'normal',
-    title: 'Tweet this page',
+    title: CONTEXT_MENU_TITLE,
     contexts: ['page'],
-  });
-});
-
-// browserAction clicked
-chrome.action.onClicked.addListener(function(tab) {
-  ShareTweet(tab)
+  })
 })
 
-// contextMenus clicked
+chrome.action.onClicked.addListener(function(tab) {
+  shareTweet(tab)
+})
+
 chrome.contextMenus.onClicked.addListener(function (info, tab) {
-  ShareTweet(tab)
-});
+  shareTweet(tab)
+})
 
-// share tweet
-//
-// Object tab
-function ShareTweet(tab) {
-  let share_text = encodeURIComponent(tab.title)
+function shareTweet(tab) {
+  getShareOptions().then(function (options) {
+    const tweetText = buildTweetText(tab, options)
+    const tweetUrl = buildTweetIntentUrl(tweetText)
 
-  const get_sync_storage = getSyncStorage()
-  get_sync_storage.then(function (items) {
-    if (items.prefixAvailable) {
-      share_text = items.prefixText + share_text
-    }
-
-    if (encodeURIComponent(tab.url)) {
-      share_text += '%0a' + encodeURIComponent(tab.url)
-    }
-
-    chrome.windows.create({
-        url: `https://x.com/intent/tweet?text=${share_text}`,
-        type: 'popup',
-        width: 600,
-        height: 400,
-    })
+    openTweetWindow(tweetUrl)
   })
 }
 
-function getSyncStorage() {
+function buildTweetText(tab, options) {
+  const title = tab.title || ''
+  const url = tab.url || ''
+  const prefix = options.prefixAvailable ? options.prefixText : ''
+  const lines = [`${prefix}${title}`]
+
+  if (url) {
+    lines.push(url)
+  }
+
+  return lines.join('\n')
+}
+
+function buildTweetIntentUrl(text) {
+  return `${TWEET_INTENT_URL}?text=${encodeURIComponent(text)}`
+}
+
+function openTweetWindow(url) {
+  chrome.windows.create({
+    url: url,
+    type: 'popup',
+    width: POPUP_WIDTH,
+    height: POPUP_HEIGHT,
+  })
+}
+
+function getShareOptions() {
   return new Promise(function(resolve) {
-    chrome.storage.sync.get({
-      prefixText: '',
-      prefixAvailable: false
-    }, function(items) {
+    chrome.storage.sync.get(DEFAULT_SHARE_OPTIONS, function(items) {
       resolve(items)
     })
   })
