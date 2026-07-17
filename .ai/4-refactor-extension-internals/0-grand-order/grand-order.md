@@ -73,12 +73,13 @@ Tweet Pageの外部仕様を変えずに、内部実装を読みやすく保守�
 |---:|---|---|---|---|
 | 1 | 投稿処理とオプション処理をビルドなしで整理する | 完了 | なし | 外部仕様は変えない |
 | 2 | DOM参照の整理とJSDoc追加を行う | 完了 | Mission 1 | 外部仕様は変えない |
+| 3 | IDE警告として残ったPromiseとstorage参照を整理する | 完了 | Mission 2 | 外部仕様は変えない |
 
 Mission一覧は初期仮説として扱う。実装結果に応じて追加、分割、統合、並べ替えを行ってよい。ただし、完了済みMissionの意味を後から別の成果へ変更しないこと。
 
 ## 現在のMission
 
-Mission 2は完了。次のMissionは未定。
+Mission 3は完了。次のMissionは未定。
 
 ## 未確定事項
 
@@ -90,3 +91,4 @@ Mission 2は完了。次のMissionは未定。
 - URLクリーンと選択テキスト引用は余計な機能になりうるため、このGrand Orderでは扱わない。
 - Mission 1では、依存追加やビルド工程追加を行わず、`main.js` と `options.js` の責務整理だけを行った。
 - Mission 2では、オプション画面のDOM参照を初期化時にまとめ、JSDocを型と境界の補助に限定して追加した。あわせて、Chrome Storage APIのPromise形式への整理、HTMLの`lang`属性追加、`icon@128px.png`の再圧縮を行った。
+- Mission 3では、IDEがChrome拡張APIのサブプロパティを未解決扱いする箇所をブラケット記法に寄せ、async関数の戻りPromiseを明示的に扱う形へ修正した。

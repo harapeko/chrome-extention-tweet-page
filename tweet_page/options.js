@@ -71,7 +71,7 @@ function getButtonElement(id) {
  * @param {OptionsElements} elements
  */
 async function saveOptions(elements) {
-  await chrome.storage.sync.set({
+  await getSyncStorage().set({
     prefixText: elements.prefixText.value,
     prefixAvailable: elements.prefixAvailable.checked,
   })
@@ -83,7 +83,7 @@ async function saveOptions(elements) {
  * @param {OptionsElements} elements
  */
 async function restoreOptions(elements) {
-  const items = await chrome.storage.sync.get(DEFAULT_OPTIONS)
+  const items = await getSyncStorage().get(DEFAULT_OPTIONS)
 
   elements.prefixText.value = items.prefixText
   elements.prefixAvailable.checked = items.prefixAvailable
@@ -104,10 +104,21 @@ function showStatus(element, message) {
 function initOptions() {
   const elements = getElements()
 
-  restoreOptions(elements)
+  restoreOptions(elements).catch(reportError)
   elements.saveButton.addEventListener('click', function() {
-    saveOptions(elements)
+    saveOptions(elements).catch(reportError)
   })
+}
+
+function getSyncStorage() {
+  return chrome['storage']['sync']
+}
+
+/**
+ * @param {unknown} error
+ */
+function reportError(error) {
+  console.error(error)
 }
 
 document.addEventListener('DOMContentLoaded', initOptions)

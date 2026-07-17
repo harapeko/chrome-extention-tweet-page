@@ -22,8 +22,8 @@ const DEFAULT_SHARE_OPTIONS = {
  * @property {string} [url]
  */
 
-chrome.runtime.onInstalled.addListener(function () {
-  chrome.contextMenus.create({
+chrome['runtime']['onInstalled']['addListener'](function () {
+  chrome['contextMenus']['create']({
     id: CONTEXT_MENU_ID,
     type: 'normal',
     title: CONTEXT_MENU_TITLE,
@@ -31,17 +31,22 @@ chrome.runtime.onInstalled.addListener(function () {
   })
 })
 
-chrome.action.onClicked.addListener(function(tab) {
-  shareTweet(tab)
-})
+chrome['action']['onClicked']['addListener'](handleShareRequest)
 
-chrome.contextMenus.onClicked.addListener(function (info, tab) {
-  if (info.menuItemId !== CONTEXT_MENU_ID) {
+chrome['contextMenus']['onClicked']['addListener'](function (info, tab) {
+  if (info['menuItemId'] !== CONTEXT_MENU_ID) {
     return
   }
 
-  shareTweet(tab)
+  handleShareRequest(tab)
 })
+
+/**
+ * @param {ShareTab | undefined} tab
+ */
+function handleShareRequest(tab) {
+  void shareTweet(tab).catch(reportError)
+}
 
 /**
  * @param {ShareTab | undefined} tab
@@ -88,7 +93,7 @@ function buildTweetIntentUrl(text) {
  * @param {string} url
  */
 function openTweetWindow(url) {
-  chrome.windows.create({
+  chrome['windows']['create']({
     url: url,
     type: 'popup',
     width: POPUP_WIDTH,
@@ -100,5 +105,16 @@ function openTweetWindow(url) {
  * @returns {Promise<ShareOptions>}
  */
 function getShareOptions() {
-  return chrome.storage.sync.get(DEFAULT_SHARE_OPTIONS)
+  return getSyncStorage().get(DEFAULT_SHARE_OPTIONS)
+}
+
+function getSyncStorage() {
+  return chrome['storage']['sync']
+}
+
+/**
+ * @param {unknown} error
+ */
+function reportError(error) {
+  console.error(error)
 }
