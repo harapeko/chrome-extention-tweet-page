@@ -11,12 +11,16 @@ const DEFAULT_SHARE_OPTIONS = {
 }
 
 /**
+ * 保存している共有オプション。
+ *
  * @typedef {object} ShareOptions
  * @property {string} prefixText
  * @property {boolean} prefixAvailable
  */
 
 /**
+ * 投稿に使うタブ情報。
+ *
  * @typedef {object} ShareTab
  * @property {string} [title]
  * @property {string} [url]
@@ -24,6 +28,7 @@ const DEFAULT_SHARE_OPTIONS = {
 
 // WebStorm向け。Chrome APIの型定義は追加しない。
 chrome['runtime']['onInstalled']['addListener'](function () {
+  // インストール時に右クリックメニューを用意する。
   chrome['contextMenus']['create']({
     id: CONTEXT_MENU_ID,
     type: 'normal',
@@ -34,6 +39,7 @@ chrome['runtime']['onInstalled']['addListener'](function () {
 
 chrome['action']['onClicked']['addListener'](handleShareRequest)
 
+// 右クリックメニューからの投稿。
 chrome['contextMenus']['onClicked']['addListener'](function (info, tab) {
   // 他のメニューが増えてもここでは共有だけを見る。
   if (info['menuItemId'] !== CONTEXT_MENU_ID) {
@@ -44,6 +50,8 @@ chrome['contextMenus']['onClicked']['addListener'](function (info, tab) {
 })
 
 /**
+ * Chromeイベントから投稿処理へ渡す入口。
+ *
  * @param {ShareTab | undefined} tab
  */
 function handleShareRequest(tab) {
@@ -52,6 +60,8 @@ function handleShareRequest(tab) {
 }
 
 /**
+ * タブ情報と設定から投稿画面を開く。
+ *
  * @param {ShareTab | undefined} tab
  */
 async function shareTweet(tab) {
@@ -68,9 +78,11 @@ async function shareTweet(tab) {
 }
 
 /**
+ * 投稿本文を生文字列で組み立てる。
+ *
  * @param {ShareTab} tab
  * @param {ShareOptions} options
- * @returns {string} Unencoded text for Twitter intent.
+ * @returns {string} Twitter intentに渡す前の本文
  */
 function buildTweetText(tab, options) {
   const title = tab.title || ''
@@ -86,6 +98,8 @@ function buildTweetText(tab, options) {
 }
 
 /**
+ * 投稿本文をTwitter intent URLへ変換する。
+ *
  * @param {string} text
  * @returns {string}
  */
@@ -95,6 +109,8 @@ function buildTweetIntentUrl(text) {
 }
 
 /**
+ * Twitter投稿画面を小さな別窓で開く。
+ *
  * @param {string} url
  */
 function openTweetWindow(url) {
@@ -107,17 +123,22 @@ function openTweetWindow(url) {
 }
 
 /**
+ * 保存済みの共有オプションを読む。
+ *
  * @returns {Promise<ShareOptions>}
  */
 function getShareOptions() {
   return getSyncStorage().get(DEFAULT_SHARE_OPTIONS)
 }
 
+// storage参照はここに寄せる。
 function getSyncStorage() {
   return chrome['storage']['sync']
 }
 
 /**
+ * イベントハンドラ内で握りつぶさず、最低限ログに出す。
+ *
  * @param {unknown} error
  */
 function reportError(error) {

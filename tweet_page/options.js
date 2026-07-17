@@ -6,6 +6,8 @@ const DEFAULT_OPTIONS = {
 }
 
 /**
+ * オプション画面で使う要素。
+ *
  * @typedef {object} OptionsElements
  * @property {HTMLInputElement} prefixText
  * @property {HTMLInputElement} prefixAvailable
@@ -14,6 +16,8 @@ const DEFAULT_OPTIONS = {
  */
 
 /**
+ * 画面要素をまとめて取得する。
+ *
  * @returns {OptionsElements}
  */
 function getElements() {
@@ -27,6 +31,8 @@ function getElements() {
 }
 
 /**
+ * 必須要素をIDで取る。
+ *
  * @param {string} id
  * @returns {HTMLElement}
  */
@@ -41,6 +47,8 @@ function getElement(id) {
 }
 
 /**
+ * input要素として取る。
+ *
  * @param {string} id
  * @returns {HTMLInputElement}
  */
@@ -55,6 +63,8 @@ function getInputElement(id) {
 }
 
 /**
+ * button要素として取る。
+ *
  * @param {string} id
  * @returns {HTMLButtonElement}
  */
@@ -69,6 +79,8 @@ function getButtonElement(id) {
 }
 
 /**
+ * 現在の入力値を保存する。
+ *
  * @param {OptionsElements} elements
  */
 async function saveOptions(elements) {
@@ -82,6 +94,8 @@ async function saveOptions(elements) {
 }
 
 /**
+ * 保存済み設定を画面へ戻す。
+ *
  * @param {OptionsElements} elements
  */
 async function restoreOptions(elements) {
@@ -93,6 +107,8 @@ async function restoreOptions(elements) {
 }
 
 /**
+ * 保存完了を短く表示する。
+ *
  * @param {HTMLElement} element
  * @param {string} message
  */
@@ -114,11 +130,14 @@ function initOptions() {
   })
 }
 
+// storage参照はここに寄せる。
 function getSyncStorage() {
   return chrome['storage']['sync']
 }
 
 /**
+ * 保存や復元の失敗を最低限ログに残す。
+ *
  * @param {unknown} error
  */
 function reportError(error) {
