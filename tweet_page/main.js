@@ -3,7 +3,7 @@ chrome.runtime.onInstalled.addListener(function () {
   chrome.contextMenus.create({
     id: 'share',
     type: 'normal',
-    title: 'tweet current page',
+    title: 'Share page on X',
     contexts: ['page'],
   });
 });
@@ -35,7 +35,7 @@ function ShareTweet(tab) {
     }
 
     chrome.windows.create({
-        url: `https://twitter.com/intent/tweet?text=${share_text}`,
+        url: `https://x.com/intent/tweet?text=${share_text}`,
         type: 'popup',
         width: 600,
         height: 400,
