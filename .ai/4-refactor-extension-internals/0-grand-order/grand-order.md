@@ -85,12 +85,13 @@ Tweet Pageの外部仕様を変えずに、内部実装を読みやすく保守�
 | 12 | 拡張機能ディレクトリを役割ごとに再構成する | 完了 | Mission 11 | 外部仕様は変えない |
 | 13 | Chrome Web Storeリリースworkflowを追加する | 完了 | Mission 12 | 外部仕様は変えない |
 | 14 | GitHub ActionsのNode 20警告へ対応する | 完了 | Mission 13 | 外部仕様は変えない |
+| 15 | Chrome Web Store向けPrivacy Policyを追加する | 完了 | Mission 14 | 外部仕様は変えない |
 
 Mission一覧は初期仮説として扱う。実装結果に応じて追加、分割、統合、並べ替えを行ってよい。ただし、完了済みMissionの意味を後から別の成果へ変更しないこと。
 
 ## 現在のMission
 
-Mission 14は完了。次のMissionは未定。
+Mission 15は完了。次のMissionは未定。
 
 ## 未確定事項
 
@@ -114,3 +115,4 @@ Mission 14は完了。次のMissionは未定。
 - Mission 12では、拡張機能ルートを `extension/` に変更し、`background/`, `options/`, `settings/`, `support/`, `icons/` へ分けた。
 - Mission 13では、CI workflowとChrome Web Store API V2を使うrelease workflowを追加した。
 - Mission 14では、GitHub Actionsの公式ActionとCI実行NodeをNode 24対応版へ更新した。
+- Mission 15では、Chrome Web StoreのPrivacy Policy URL欄に設定できる公開文書を追加した。
