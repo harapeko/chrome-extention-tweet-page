@@ -37,7 +37,7 @@ function initOptions() {
 
   // 初期表示と保存は同じ要素参照を使う。
   restoreOptions(elements).catch(reportError)
-  elements.saveButton.addEventListener('click', function() {
+  elements.saveButton.addEventListener('click', () => {
     saveOptions(elements).catch(reportError)
   })
 }

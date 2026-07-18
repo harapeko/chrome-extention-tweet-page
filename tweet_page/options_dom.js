@@ -82,7 +82,7 @@ function getButtonElement(id) {
 export function showStatus(element, message) {
   element.textContent = message
 
-  setTimeout(function() {
+  setTimeout(() => {
     element.textContent = ''
   }, 750)
 }

@@ -12,9 +12,7 @@
 body {
   min-width: 360px;
   margin: 0;
-  background:
-    linear-gradient(180deg, #fbfaf7 0, #f6f5f1 180px),
-    #f6f5f1;
+  background: linear-gradient(180deg, #fbfaf7 0, #f6f5f1 180px), #f6f5f1;
 }
 
 .options-page {
