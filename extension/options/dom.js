@@ -6,6 +6,8 @@
  * @typedef {object} OptionsElements
  * @property {HTMLInputElement} prefixText
  * @property {HTMLInputElement} prefixAvailable
+ * @property {HTMLInputElement} amazonAssociateAvailable
+ * @property {HTMLInputElement} amazonAssociateTag
  * @property {HTMLButtonElement} saveButton
  * @property {HTMLElement} status
  */
@@ -20,6 +22,8 @@ export function getElements() {
   return {
     prefixText: getInputElement('prefix_text'),
     prefixAvailable: getInputElement('prefix_available'),
+    amazonAssociateAvailable: getInputElement('amazon_associate_available'),
+    amazonAssociateTag: getInputElement('amazon_associate_tag'),
     saveButton: getButtonElement('save'),
     status: getElement('status'),
   }

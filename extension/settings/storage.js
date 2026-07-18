@@ -3,6 +3,8 @@
 const DEFAULT_SHARE_OPTIONS = {
   prefixText: '',
   prefixAvailable: false,
+  amazonAssociateAvailable: false,
+  amazonAssociateTag: '',
 }
 
 /**
@@ -11,6 +13,8 @@ const DEFAULT_SHARE_OPTIONS = {
  * @typedef {object} ShareOptions
  * @property {string} prefixText
  * @property {boolean} prefixAvailable
+ * @property {boolean} amazonAssociateAvailable
+ * @property {string} amazonAssociateTag
  */
 
 /**
