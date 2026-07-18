@@ -1,5 +1,25 @@
 # Tweet Page
 
+## 開発
+
+初回だけ依存を入れる。
+
+```sh
+npm install
+```
+
+構文確認とJSDoc型チェックを実行する。
+
+```sh
+npm run check
+```
+
+zip生成までまとめて確認する。
+
+```sh
+npm run verify
+```
+
 ## ローカル確認
 
 Chromeで展開読み込みする場合は、`manifest.json` が直下にある `tweet_page/` を選ぶ。
@@ -27,5 +47,5 @@ Chromeで展開読み込みする場合は、`manifest.json` が直下にある 
 配布用ZIPは生成物として扱い、Gitでは管理しない。
 
 ```sh
-scripts/build-zip.sh
+npm run build:zip
 ```

@@ -1,7 +1,15 @@
 {
   "name": "tweet-page",
   "private": true,
+  "description": "Chrome extension for tweeting the current page.",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "tweet_page",
+    "scripts"
+  ],
   "scripts": {
     "syntax": "for f in tweet_page/*.js; do node --check --input-type=module < \"$f\"; done",
     "typecheck": "tsc --noEmit",

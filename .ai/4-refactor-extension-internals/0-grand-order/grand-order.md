@@ -78,12 +78,13 @@ Tweet Pageの外部仕様を変えずに、内部実装を読みやすく保守�
 | 5 | JSDocを含めて日本語コメントを補う | 完了 | Mission 4 | 外部仕様は変えない |
 | 6 | JSを責務ごとにmodule分割する | 完了 | Mission 5 | 外部仕様は変えない |
 | 7 | JSの型チェックと検証scriptを整備する | 完了 | Mission 6 | 外部仕様は変えない |
+| 8 | 開発コマンドとREADMEを整える | 完了 | Mission 7 | 外部仕様は変えない |
 
 Mission一覧は初期仮説として扱う。実装結果に応じて追加、分割、統合、並べ替えを行ってよい。ただし、完了済みMissionの意味を後から別の成果へ変更しないこと。
 
 ## 現在のMission
 
-Mission 7は完了。次のMissionは未定。
+Mission 8は完了。次のMissionは未定。
 
 ## 未確定事項
 
@@ -100,3 +101,4 @@ Mission 7は完了。次のMissionは未定。
 - Mission 5では、JSDocにも短い日本語説明を追加し、通常コメントも処理境界に限って補った。
 - Mission 6では、背景処理とオプション画面のJSを責務ごとのmoduleへ分割した。
 - Mission 7では、JavaScriptのまま `@ts-check`、`@types/chrome`、TypeScript型チェック、npm scriptsを追加した。
+- Mission 8では、npm scripts前提の開発手順をREADMEへ追記し、package metadataを補った。
