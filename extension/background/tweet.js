@@ -3,6 +3,8 @@
 import { getShareOptions } from '../settings/storage.js'
 
 const TWEET_INTENT_URL = 'https://x.com/intent/tweet'
+const AMAZON_JAPAN_HOSTS = new Set(['amazon.co.jp', 'www.amazon.co.jp'])
+const AMAZON_ASSOCIATE_TAG_PATTERN = /^[a-zA-Z0-9_-]+$/
 const POPUP_WIDTH = 600
 const POPUP_HEIGHT = 400
 
@@ -41,7 +43,7 @@ export async function shareTweet(tab) {
  */
 export function buildTweetText(tab, options) {
   const title = tab.title || ''
-  const url = tab.url || ''
+  const url = buildShareUrl(tab.url || '', options)
   const prefix = options.prefixAvailable ? options.prefixText : ''
   const lines = [`${prefix}${title}`]
 
@@ -50,6 +52,71 @@ export function buildTweetText(tab, options) {
   }
 
   return lines.join('\n')
+}
+
+/**
+ * 共有するURLを設定に合わせて選ぶ。
+ *
+ * @param {string} rawUrl
+ * @param {import('../settings/storage.js').ShareOptions} options
+ * @returns {string}
+ */
+export function buildShareUrl(rawUrl, options) {
+  if (!options.amazonAssociateAvailable) {
+    return rawUrl
+  }
+
+  return buildAmazonAssociateUrl(rawUrl, options.amazonAssociateTag) || rawUrl
+}
+
+/**
+ * Amazon.co.jpの商品URLから公式形式のアソシエイトリンクを作る。
+ *
+ * @param {string} rawUrl
+ * @param {string} associateTag
+ * @returns {string}
+ */
+export function buildAmazonAssociateUrl(rawUrl, associateTag) {
+  const tag = associateTag.trim()
+
+  if (!tag || !AMAZON_ASSOCIATE_TAG_PATTERN.test(tag)) {
+    return ''
+  }
+
+  const asin = extractAmazonJapanAsin(rawUrl)
+
+  if (!asin) {
+    return ''
+  }
+
+  const url = new URL(`https://www.amazon.co.jp/dp/${asin}/ref=nosim`)
+  url.searchParams.set('tag', tag)
+
+  return url.toString()
+}
+
+/**
+ * Amazon.co.jpの商品ページURLからASINを取り出す。
+ *
+ * @param {string} rawUrl
+ * @returns {string}
+ */
+function extractAmazonJapanAsin(rawUrl) {
+  let url
+
+  try {
+    url = new URL(rawUrl)
+  } catch {
+    return ''
+  }
+
+  if (!AMAZON_JAPAN_HOSTS.has(url.hostname)) {
+    return ''
+  }
+
+  const match = url.pathname.match(/\/(?:dp|gp\/product)\/([a-zA-Z0-9]{10})(?:[/?]|$)/)
+
+  return match ? match[1].toUpperCase() : ''
 }
 
 /**

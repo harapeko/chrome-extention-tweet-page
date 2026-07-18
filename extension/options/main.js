@@ -14,6 +14,8 @@ async function saveOptions(elements) {
   await saveShareOptions({
     prefixText: elements.prefixText.value,
     prefixAvailable: elements.prefixAvailable.checked,
+    amazonAssociateAvailable: elements.amazonAssociateAvailable.checked,
+    amazonAssociateTag: elements.amazonAssociateTag.value,
   })
 
   showStatus(elements.status, 'Options saved.')
@@ -30,6 +32,8 @@ async function restoreOptions(elements) {
   // 未保存ならDEFAULT_OPTIONSが入る。
   elements.prefixText.value = items.prefixText
   elements.prefixAvailable.checked = items.prefixAvailable
+  elements.amazonAssociateAvailable.checked = items.amazonAssociateAvailable
+  elements.amazonAssociateTag.value = items.amazonAssociateTag
 }
 
 function initOptions() {

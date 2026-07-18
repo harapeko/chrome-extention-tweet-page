@@ -10,7 +10,7 @@
 <main class="options-page">
   <header class="page-header">
     <h1>Tweet Page Options</h1>
-    <p>Set the text added before shared page titles.</p>
+    <p>Set the text and link behavior used when sharing pages.</p>
   </header>
 
   <section class="settings-panel" aria-labelledby="prefix-heading">
@@ -30,7 +30,29 @@
         <span class="toggle-description">When enabled, the prefix is inserted before the page title.</span>
       </span>
     </label>
+  </section>
 
+  <section class="settings-panel" aria-labelledby="amazon-heading">
+    <div class="section-header">
+      <h2 id="amazon-heading">Amazon Associate Links</h2>
+      <p class="section-note">Experimental. Tested only on Amazon.co.jp in Japan.</p>
+    </div>
+
+    <label class="toggle-row" for="amazon_associate_available">
+      <input type="checkbox" id="amazon_associate_available">
+      <span>
+        <span class="toggle-title">Use associate links on Amazon.co.jp product pages</span>
+        <span class="toggle-description">When enabled, product URLs are shared with your tracking ID.</span>
+      </span>
+    </label>
+
+    <div class="field-group">
+      <label class="field-label" for="amazon_associate_tag">Tracking ID</label>
+      <input id="amazon_associate_tag" class="text-input" type="text" placeholder="Example: ochitegome-22">
+    </div>
+  </section>
+
+  <section class="settings-panel">
     <div class="actions">
       <button id="save" type="button">Save</button>
       <p id="status" role="status" aria-live="polite"></p>
