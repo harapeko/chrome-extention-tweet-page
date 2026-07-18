@@ -4,7 +4,7 @@
     "includes": [
       "package.json",
       "tsconfig.json",
-      "tweet_page/**/*.{css,html,js,json}",
+      "extension/**/*.{css,html,js,json}",
       "test/**/*.js",
       "scripts/**/*.sh"
     ]

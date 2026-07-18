@@ -9,5 +9,5 @@
     "types": ["chrome", "node"],
     "strict": true
   },
-  "include": ["tweet_page/**/*.js", "test/**/*.js"]
+  "include": ["extension/**/*.js", "test/**/*.js"]
 }

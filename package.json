@@ -7,11 +7,11 @@
     "node": ">=20"
   },
   "files": [
-    "tweet_page",
+    "extension",
     "scripts"
   ],
   "scripts": {
-    "syntax": "for f in tweet_page/*.js; do node --check --input-type=module < \"$f\"; done",
+    "syntax": "find extension -name \"*.js\" -print0 | xargs -0 -n 1 sh -c 'node --check --input-type=module < \"$0\"'",
     "typecheck": "tsc --noEmit",
     "format": "biome format --write",
     "lint": "biome lint",
@@ -20,7 +20,7 @@
     "check": "npm run syntax && npm run typecheck && npm run biome:check",
     "build:zip": "sh scripts/build-zip.sh",
     "package:zip": "npm run build:zip",
-    "clean": "rm -f tweet_page.zip",
+    "clean": "rm -f extension.zip",
     "verify": "npm run check && npm run test && npm run build:zip"
   },
   "devDependencies": {

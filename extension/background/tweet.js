@@ -1,6 +1,6 @@
 // @ts-check
 
-import { getShareOptions } from './storage.js'
+import { getShareOptions } from '../settings/storage.js'
 
 const TWEET_INTENT_URL = 'https://x.com/intent/tweet'
 const POPUP_WIDTH = 600
@@ -36,7 +36,7 @@ export async function shareTweet(tab) {
  * 投稿本文を生文字列で組み立てる。
  *
  * @param {ShareTab} tab
- * @param {import('./storage.js').ShareOptions} options
+ * @param {import('../settings/storage.js').ShareOptions} options
  * @returns {string} Twitter intentに渡す前の本文
  */
 export function buildTweetText(tab, options) {

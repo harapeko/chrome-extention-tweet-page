@@ -2,7 +2,7 @@
 
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { buildTweetIntentUrl, buildTweetText } from '../tweet_page/share.js'
+import { buildTweetIntentUrl, buildTweetText } from '../extension/background/tweet.js'
 
 describe('buildTweetText', () => {
   it('prefixが有効なときはタイトルの前に付ける', () => {

@@ -1,7 +1,7 @@
 // @ts-check
 
-import { reportError } from './errors.js'
-import { shareTweet } from './share.js'
+import { reportError } from '../support/errors.js'
+import { shareTweet } from './tweet.js'
 
 const CONTEXT_MENU_ID = 'share'
 const CONTEXT_MENU_TITLE = 'Tweet this page'
@@ -31,7 +31,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 /**
  * Chromeイベントから投稿処理へ渡す入口。
  *
- * @param {import('./share.js').ShareTab | undefined} tab
+ * @param {import('./tweet.js').ShareTab | undefined} tab
  */
 function handleShareRequest(tab) {
   // ChromeのイベントハンドラにはPromiseを返さない。

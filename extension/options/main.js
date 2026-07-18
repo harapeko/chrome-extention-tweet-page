@@ -1,13 +1,13 @@
 // @ts-check
 
-import { reportError } from './errors.js'
-import { getElements, showStatus } from './options_dom.js'
-import { getShareOptions, saveShareOptions } from './storage.js'
+import { getShareOptions, saveShareOptions } from '../settings/storage.js'
+import { reportError } from '../support/errors.js'
+import { getElements, showStatus } from './dom.js'
 
 /**
  * 現在の入力値を保存する。
  *
- * @param {import('./options_dom.js').OptionsElements} elements
+ * @param {import('./dom.js').OptionsElements} elements
  */
 async function saveOptions(elements) {
   // 保存値は画面の値をそのまま使う。
@@ -22,7 +22,7 @@ async function saveOptions(elements) {
 /**
  * 保存済み設定を画面へ戻す。
  *
- * @param {import('./options_dom.js').OptionsElements} elements
+ * @param {import('./dom.js').OptionsElements} elements
  */
 async function restoreOptions(elements) {
   const items = await getShareOptions()

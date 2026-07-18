@@ -10,9 +10,9 @@
   },
   "action": {},
   "background": {
-    "service_worker": "main.js",
+    "service_worker": "background/main.js",
     "type": "module"
   },
   "permissions": ["activeTab", "contextMenus", "storage"],
-  "options_page": "options.html"
+  "options_page": "options/index.html"
 }

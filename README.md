@@ -28,10 +28,10 @@ npm run verify
 
 ## ローカル確認
 
-Chromeで展開読み込みする場合は、`manifest.json` が直下にある `tweet_page/` を選ぶ。
+Chromeで展開読み込みする場合は、`manifest.json` が直下にある `extension/` を選ぶ。
 
 ```text
-/Users/harapeko/hobby/chrome-extention-tweet-page/tweet_page
+/Users/harapeko/hobby/chrome-extention-tweet-page/extension
 ```
 
 `scripts/` は拡張機能のルートではない。`scripts/` を選ぶと、Chromeは `manifest.json` を見つけられず、次のエラーになる。
@@ -46,7 +46,7 @@ Chromeで展開読み込みする場合は、`manifest.json` が直下にある 
 1. Chromeで `chrome://extensions/` を開く。
 2. デベロッパーモードを有効にする。
 3. `パッケージ化されていない拡張機能を読み込む` を押す。
-4. `tweet_page/` を選ぶ。
+4. `extension/` を選ぶ。
 
 ## ZIP生成
 
