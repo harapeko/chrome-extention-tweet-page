@@ -61,3 +61,29 @@ npm run package:zip
 ```sh
 npm run clean
 ```
+
+## リリース
+
+Chrome Web Storeのitem ID:
+
+```text
+fbegmddnoecjokdieeglakhganieihll
+```
+
+GitHub Actionsから公開する場合は、次のSecretsを登録する。
+
+| Secret | 用途 |
+|---|---|
+| `CHROME_PUBLISHER_ID` | Chrome Web Store API V2のpublisher ID |
+| `CHROME_CLIENT_ID` | OAuth client ID |
+| `CHROME_CLIENT_SECRET` | OAuth client secret |
+| `CHROME_REFRESH_TOKEN` | Chrome Web Store API用refresh token |
+
+tagをpushすると、verify、zip生成、Chrome Web Storeへのupload、publishを行う。
+
+```sh
+git tag v0.0.5
+git push origin v0.0.5
+```
+
+手動実行する場合は、GitHub Actionsの `Release` workflowを使う。`publish` をfalseにするとuploadまで、trueにするとpublishまで行う。
