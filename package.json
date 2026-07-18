@@ -16,13 +16,17 @@
     "format": "biome format --write",
     "lint": "biome lint",
     "biome:check": "biome check",
+    "test": "node --test",
     "check": "npm run syntax && npm run typecheck && npm run biome:check",
     "build:zip": "sh scripts/build-zip.sh",
-    "verify": "npm run check && npm run build:zip"
+    "package:zip": "npm run build:zip",
+    "clean": "rm -f tweet_page.zip",
+    "verify": "npm run check && npm run test && npm run build:zip"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.4",
     "@types/chrome": "^0.0.316",
+    "@types/node": "^26.1.1",
     "typescript": "^5.8.3"
   }
 }

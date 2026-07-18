@@ -80,12 +80,13 @@ Tweet Pageの外部仕様を変えずに、内部実装を読みやすく保守�
 | 7 | JSの型チェックと検証scriptを整備する | 完了 | Mission 6 | 外部仕様は変えない |
 | 8 | 開発コマンドとREADMEを整える | 完了 | Mission 7 | 外部仕様は変えない |
 | 9 | Biomeでformatterとlintを整備する | 完了 | Mission 8 | 外部仕様は変えない |
+| 10 | 有力な開発支援を追加する | 完了 | Mission 9 | 外部仕様は変えない |
 
 Mission一覧は初期仮説として扱う。実装結果に応じて追加、分割、統合、並べ替えを行ってよい。ただし、完了済みMissionの意味を後から別の成果へ変更しないこと。
 
 ## 現在のMission
 
-Mission 9は完了。次のMissionは未定。
+Mission 10は完了。次のMissionは未定。
 
 ## 未確定事項
 
@@ -104,3 +105,4 @@ Mission 9は完了。次のMissionは未定。
 - Mission 7では、JavaScriptのまま `@ts-check`、`@types/chrome`、TypeScript型チェック、npm scriptsを追加した。
 - Mission 8では、npm scripts前提の開発手順をREADMEへ追記し、package metadataを補った。
 - Mission 9では、Biomeを追加し、formatterとlintを `npm run check` に組み込んだ。
+- Mission 10では、Node標準テスト、package/clean script、README補強を追加した。

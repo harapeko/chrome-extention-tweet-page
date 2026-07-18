@@ -39,7 +39,7 @@ export async function shareTweet(tab) {
  * @param {import('./storage.js').ShareOptions} options
  * @returns {string} Twitter intentに渡す前の本文
  */
-function buildTweetText(tab, options) {
+export function buildTweetText(tab, options) {
   const title = tab.title || ''
   const url = tab.url || ''
   const prefix = options.prefixAvailable ? options.prefixText : ''
@@ -58,7 +58,7 @@ function buildTweetText(tab, options) {
  * @param {string} text
  * @returns {string}
  */
-function buildTweetIntentUrl(text) {
+export function buildTweetIntentUrl(text) {
   // intent URLへ渡す直前でまとめてエンコードする。
   const url = new URL(TWEET_INTENT_URL)
   url.searchParams.set('text', text)

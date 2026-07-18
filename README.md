@@ -8,13 +8,19 @@
 npm install
 ```
 
-構文確認とJSDoc型チェックを実行する。
+構文確認、JSDoc型チェック、Biome checkを実行する。
 
 ```sh
 npm run check
 ```
 
-zip生成までまとめて確認する。
+Node標準テストを実行する。
+
+```sh
+npm run test
+```
+
+check、test、zip生成までまとめて確認する。
 
 ```sh
 npm run verify
@@ -47,5 +53,11 @@ Chromeで展開読み込みする場合は、`manifest.json` が直下にある 
 配布用ZIPは生成物として扱い、Gitでは管理しない。
 
 ```sh
-npm run build:zip
+npm run package:zip
+```
+
+生成したZIPを消す。
+
+```sh
+npm run clean
 ```

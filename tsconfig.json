@@ -6,8 +6,8 @@
     "module": "es2022",
     "moduleResolution": "bundler",
     "target": "es2022",
-    "types": ["chrome"],
+    "types": ["chrome", "node"],
     "strict": true
   },
-  "include": ["tweet_page/**/*.js"]
+  "include": ["tweet_page/**/*.js", "test/**/*.js"]
 }
