@@ -13,6 +13,6 @@
     "service_worker": "main.js",
     "type": "module"
   },
-  "permissions": ["tabs", "contextMenus", "storage"],
+  "permissions": ["activeTab", "contextMenus", "storage"],
   "options_page": "options.html"
 }
