@@ -1,6 +1,7 @@
 // @ts-check
 
 import { getShareOptions } from '../settings/storage.js'
+import { resolveShareTitle } from './pdf-title.js'
 
 const TWEET_INTENT_URL = 'https://x.com/intent/tweet'
 const AMAZON_JAPAN_HOSTS = new Set(['amazon.co.jp', 'www.amazon.co.jp'])
@@ -28,7 +29,8 @@ export async function shareTweet(tab) {
 
   // ここではまだTwitter用にエンコードしない。
   const options = await getShareOptions()
-  const tweetText = buildTweetText(tab, options)
+  const title = await resolveShareTitle(tab)
+  const tweetText = buildTweetText({ ...tab, title }, options)
   const tweetUrl = buildTweetIntentUrl(tweetText)
 
   openTweetWindow(tweetUrl)
@@ -70,7 +72,7 @@ export function buildShareUrl(rawUrl, options) {
 }
 
 /**
- * Amazon.co.jpの商品URLから公式形式のアソシエイトリンクを作る。
+ * Amazon.co.jpの商品URLから、tagパラメータだけを付けた商品リンクを作る。
  *
  * @param {string} rawUrl
  * @param {string} associateTag
@@ -89,7 +91,7 @@ export function buildAmazonAssociateUrl(rawUrl, associateTag) {
     return ''
   }
 
-  const url = new URL(`https://www.amazon.co.jp/dp/${asin}/ref=nosim`)
+  const url = new URL(`https://www.amazon.co.jp/dp/${asin}`)
   url.searchParams.set('tag', tag)
 
   return url.toString()

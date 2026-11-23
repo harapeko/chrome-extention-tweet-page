@@ -82,8 +82,8 @@ GitHub Actionsから公開する場合は、次のSecretsを登録する。
 tagをpushすると、verify、zip生成、Chrome Web Storeへのupload、publishを行う。
 
 ```sh
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 手動実行する場合は、GitHub Actionsの `Release` workflowを使う。`publish` をfalseにするとuploadまで、trueにするとpublishまで行う。
