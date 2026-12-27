@@ -24,7 +24,7 @@
     "verify": "npm run check && npm run test && npm run build:zip"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.4",
+    "@biomejs/biome": "2.6.12",
     "@types/chrome": "^0.0.316",
     "@types/node": "^26.1.1",
     "typescript": "^5.8.3"
